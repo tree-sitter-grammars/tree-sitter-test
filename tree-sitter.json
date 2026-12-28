@@ -1,4 +1,5 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
       "name": "test",
@@ -8,9 +9,9 @@
       "file-types": [
         "test"
       ],
-      "injection-regex": "^test$",
       "highlights": "queries/test/highlights.scm",
-      "injections": "queries/test/injections.scm"
+      "injections": "queries/test/injections.scm",
+      "injection-regex": "^test$"
     }
   ],
   "metadata": {
@@ -27,5 +28,15 @@
       "repository": "https://github.com/tree-sitter-grammars/tree-sitter-test",
       "funding": "https://github.com/sponsors/ObserverOfTime"
     }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
   }
 }
