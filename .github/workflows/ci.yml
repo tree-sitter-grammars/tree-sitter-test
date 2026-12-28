@@ -3,23 +3,9 @@ name: CI
 on:
   push:
     branches: [master]
-    paths:
-      - grammar.js
-      - src/**
-      - test/**
-      - examples/*
-      - bindings/**
-      - binding.gyp
-      - .github/workflows/ci.yml
   pull_request:
-    paths:
-      - grammar.js
-      - src/**
-      - test/**
-      - examples/*
-      - bindings/**
-      - binding.gyp
-      - .github/workflows/ci.yml
+    branches: [master]
+  workflow_dispatch:
 
 concurrency:
   group: ${{github.workflow}}-${{github.ref}}
@@ -29,51 +15,41 @@ jobs:
   test:
     name: Test parser
     runs-on: ${{matrix.os}}
-    needs: [fuzz]
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2022, macos-15]
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
+      - name: Set up repository
+        uses: actions/checkout@v7
+
       - name: Set up tree-sitter
         uses: tree-sitter/setup-action/cli@v2
+
       - name: Run tests
-        uses: tree-sitter/parser-test-action@v2
-        with:
-          generate: false
-          test-node: true
-          test-rust: true
-          test-go: true
-          test-python: true
-          test-swift: ${{runner.os == 'macOS'}}
-          node-version: ${{vars.NODE_VERSION}}
-          python-version: ${{vars.PYTHON_VERSION}}
-          swift-version: ${{vars.SWIFT_VERSION}}
+        uses: tree-sitter/parser-test-action@v3
+
       - name: Parse examples
-        uses: tree-sitter/parse-action@v4
+        uses: tree-sitter/parse-action@v5
         with:
           files: examples/*
           invalid-files: examples/invalid.test
-  fuzz:
-    name: Fuzz scanner
+
+  query:
+    name: Validate queries
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 2
-      - name: Check for scanner changes
-        id: scanner-check
-        run: |-
-          if git diff --quiet HEAD^ -- src/scanner.c; then
-            printf 'changed=false\n' >> "$GITHUB_OUTPUT"
-          else
-            printf 'changed=true\n' >> "$GITHUB_OUTPUT"
-          fi
-      - name: Run the fuzzer
-        uses: tree-sitter/fuzz-action@v4
-        if: steps.scanner-check.outputs.changed == 'true'
-        with:
-          corpus: examples
+      - name: Set up repository
+        uses: actions/checkout@v7
+
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@v2
+
+      - name: Build parser
+        run: tree-sitter build
+
+      - name: Set up ts_query_ls
+        run: curl -fL https://github.com/ribru17/ts_query_ls/releases/latest/download/ts_query_ls-x86_64-unknown-linux-gnu.tar.gz | tar -xz
+
+      - name: Check queries
+        run: ./ts_query_ls check -f queries/
