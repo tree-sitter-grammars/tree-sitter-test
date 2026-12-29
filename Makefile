@@ -1,6 +1,6 @@
 LANGUAGE_NAME := tree-sitter-test
 HOMEPAGE_URL := https://github.com/tree-sitter-grammars/tree-sitter-test
-VERSION := 0.3.0
+VERSION := 0.4.0
 DESCRIPTION := TS corpus test grammar for tree-sitter
 
 # repository
