@@ -9,10 +9,12 @@
 
 A tree-sitter parser for corpus test files.
 
+The parser loosely follows `tree-sitter test`'s structural rules for grammar corpus tests, but is intentionally more lenient
+in certain aspects in order to provide better highlighting and query behavior rather than exact parsing.
+
 ## References
 
 - [Command: test](https://tree-sitter.github.io/tree-sitter/creating-parsers#command-test)
-- [Constant `std::env::consts::OS`](https://doc.rust-lang.org/std/env/consts/constant.OS.html)
 
 ## Usage
 

@@ -1,50 +1,15 @@
-(test
+((test
   (header
-    (name)
-    (attributes
-      . ; skip over non-language attributes
-      (attribute
-        !language)*
-      . ; select only the first language attribute
-      (attribute
-        language: (parameter) @injection.language)))
+    (attribute
+      name: (attribute_name) @_name
+      parameter: (parameter) @injection.language))
   (input) @injection.content)
+  (#eq? @_name ":language"))
 
-((test
-  [
-    (header
-      (separator)
-      .
-      (name)
-      .
-      (separator))
-    (header
-      (attributes
-        .
-        (attribute
-          !cst)+ .))
-  ]
-  (output) @injection.content)
-  (#set! injection.language "query"))
-
-((test
-  (header
-    (attributes
-      (attribute
-        cst: _)))
-  (output) @injection.content)
+((output) @injection.content
+  (#match? @injection.content "^[0-9]")
   (#set! injection.language "cst"))
 
-; NOTE: custom dynamic injection
-((test
-  (header
-    [
-      (attributes
-        (attribute
-          !language))
-      ((name)
-        .
-        (separator))
-    ])
-  (input) @injection.content)
-  (#set-language-from-grammar!))
+((output) @injection.content
+  (#not-match? @injection.content "^[0-9]")
+  (#set! injection.language "query"))

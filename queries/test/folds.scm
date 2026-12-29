@@ -1,6 +1,5 @@
-(test) @fold
-
 [
+  (test)
   (input)
   (output)
 ] @fold

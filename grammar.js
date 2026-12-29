@@ -1,83 +1,69 @@
+/**
+ * @file Corpus test files for tree-sitter grammars (`test/corpus/*`)
+ * @license MIT
+ */
+
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
 export default grammar({
-  name: "test",
+  name: 'test',
 
   externals: $ => [
-    $._equals_begin,
-    $._equals_end,
-    $._dashes,
+    $._header_open,
+    $._header_close,
+    $._name_line,
+    $.attribute_name,
+    $._preamble_line,
+    $._input_line,
+    $.divider,
+    $._output_line,
+    $._error_sentinel,
   ],
 
-  extras: _ => [],
-
   rules: {
-    file: $ => repeat(
-      choice($.test, $._eol)
-    ),
+    file: $ => seq(optional($.preamble), repeat($.test)),
 
-    test: $ => prec.right(seq(
+    // Text before the first test, which the CLI skips.
+    preamble: $ => repeat1($._preamble_line),
+
+    test: $ => seq(
       $.header,
-      alias($._body, $.input),
-      alias($._dashes, $.separator),
-      optional(alias($._body, $.output)),
-    )),
+      optional($.input),
+      $.divider,
+      optional($.output),
+    ),
 
-    _line: _ => /[^\r\n]+/,
-
-    _body: $ => repeat1(choice($._line, $._eol)),
-
+    // Name and attribute lines may come in any order. The CLI's test name is the lines before the
+    // first attribute.
     header: $ => seq(
-      alias($._equals_begin, $.separator),
-      alias($._line, $.name),
-      $._eol,
-      optional($.attributes),
-      alias($._equals_end, $.separator),
+      alias($._header_open, $.header_delimiter),
+      repeat(choice($.name, $.attribute)),
+      alias($._header_close, $.header_delimiter),
     ),
 
-    attributes: $ => repeat1(
-      choice($.attribute, $._eol)
+    name: $ => prec.right(repeat1($._name_line)),
+
+    // Any name that starts with ':'. The parameter runs to the line's last character that is not
+    // whitespace or ')'.
+    attribute: $ => seq(
+      field('name', $.attribute_name),
+      optional(seq(
+        token.immediate('('),
+        optional(field('parameter', alias(
+          /[^\s)]([^\r\n]*[^\s)])?/,
+          $.parameter,
+        ))),
+        // zero or more to aid error recovery and handle trailing ')'s
+        repeat(')'),
+      )),
     ),
 
-    attribute: $ => choice(
-      field("cst", ":cst"),
-      ":error",
-      ":fail-fast",
-      $._language,
-      $._platform,
-      ":skip",
-    ),
+    // The lines before the divider, excluding the final newline and any trailing whitespace on
+    // the last line.
+    input: $ => repeat1($._input_line),
 
-    _language: $ => seq(
-      ":language",
-      "(",
-      field("language", alias($._lang, $.parameter)),
-      ")"
-    ),
-
-    _platform: $ => seq(
-      ":platform",
-      "(",
-      field("platform", alias($._os, $.parameter)),
-      ")"
-    ),
-
-    _lang: _ => token(repeat1(/[\w.-]/)),
-
-    _os: _ => token(choice(
-      "linux",
-      "macos",
-      "ios",
-      "freebsd",
-      "dragonfly",
-      "netbsd",
-      "openbsd",
-      "solaris",
-      "android",
-      "windows",
-    )),
-
-    _eol: _ => /[\r\n]|\r\n/
-  }
+    // From the first to the last non-blank line after the divider.
+    output: $ => repeat1($._output_line),
+  },
 });

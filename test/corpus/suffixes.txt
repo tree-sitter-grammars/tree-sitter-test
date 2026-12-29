@@ -1,0 +1,120 @@
+================================================================================[outer]
+Suffixed delimiters
+================================================================================[outer]
+
+===|||
+Test containing equals and dashes
+===|||
+
+===
+---
+
+---|||
+
+(a)
+
+--------------------------------------------------------------------------------[outer]
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (divider)
+    (output)))
+
+================================================================================[outer]
+The first header decides the suffix
+================================================================================[outer]
+
+================
+First
+================
+
+= Title
+=== Not a header
+
+----------------
+
+(document)
+
+================
+Second
+================
+
+x
+
+----------------
+
+(document)
+
+--------------------------------------------------------------------------------[outer]
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (divider)
+    (output))
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (divider)
+    (output)))
+
+================================================================================[outer]
+A closing line needs the same suffix
+================================================================================[outer]
+
+===|||
+Name
+===
+:skip
+===|||
+x
+---|||
+
+--------------------------------------------------------------------------------[outer]
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (attribute
+        (attribute_name))
+      (header_delimiter))
+    (input)
+    (divider)))
+
+================================================================================[outer]
+A suffix ignores trailing whitespace
+================================================================================[outer]
+
+===  
+Name
+===
+x
+---	
+
+(x)
+
+--------------------------------------------------------------------------------[outer]
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (divider)
+    (output)))

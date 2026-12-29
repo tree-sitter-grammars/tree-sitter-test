@@ -1,0 +1,288 @@
+================================================================================|||
+The longest divider wins
+:cst
+================================================================================|||
+
+===
+YAML
+===
+a: 1
+---
+b: 2
+----
+---
+
+(stream)
+
+--------------------------------------------------------------------------------|||
+
+1:0  - 11:0   file
+1:0  - 10:8     test
+1:0  - 3:3        header
+1:0  - 1:3          header_delimiter `===`
+2:0  - 2:4          name `YAML`
+3:0  - 3:3          header_delimiter `===`
+4:0  - 6:4        input
+4:0  - 4:5          `a: 1\n`
+5:0  - 5:4          `---\n`
+6:0  - 6:4          `b: 2`
+7:0  - 7:4        divider `----`
+8:0  - 10:8       output
+8:0  - 8:4          `---\n`
+9:0  - 9:1          `\n`
+10:0 - 10:8         `(stream)`
+
+================================================================================|||
+Equal dividers: the last one wins
+:cst
+================================================================================|||
+
+===
+Markdown
+===
+***
+---
+text
+---
+(document)
+
+--------------------------------------------------------------------------------|||
+
+1:0  - 9:0    file
+1:0  - 8:10     test
+1:0  - 3:3        header
+1:0  - 1:3          header_delimiter `===`
+2:0  - 2:8          name `Markdown`
+3:0  - 3:3          header_delimiter `===`
+4:0  - 6:4        input
+4:0  - 4:4          `***\n`
+5:0  - 5:4          `---\n`
+6:0  - 6:4          `text`
+7:0  - 7:3        divider `---`
+8:0  - 8:10       output `(document)`
+
+================================================================================|||
+Equals lines inside a body
+================================================================================|||
+
+===
+First
+===
+a
+====
+b
+---
+(a)
+====
+not a header
+
+(b)
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (MISSING divider))
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (MISSING divider)))
+
+================================================================================|||
+A valid header inside an output starts a new test
+================================================================================|||
+
+===
+First
+===
+a
+---
+(a)
+===
+Second
+===
+b
+---
+(b)
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (divider)
+    (output))
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (divider)
+    (output)))
+
+================================================================================|||
+A test without a divider
+================================================================================|||
+
+===
+No divider
+===
+a
+b
+
+===
+Next
+===
+c
+---
+(c)
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (MISSING divider))
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (divider)
+    (output)))
+
+================================================================================|||
+Tests without a body, or with a blank one
+================================================================================|||
+
+===
+Empty
+===
+===
+Blank
+===
+
+===
+A blank line, then text
+===
+
+text
+===
+Next
+===
+c
+---
+(c)
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (MISSING divider))
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (MISSING divider))
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (MISSING divider))
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (divider)
+    (output)))
+
+================================================================================|||
+Empty input and output
+================================================================================|||
+
+===
+Empty
+:error
+===
+---
+
+===
+Input only blank lines
+===
+
+
+---
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (attribute
+        (attribute_name))
+      (header_delimiter))
+    (divider))
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (divider)))
+
+================================================================================|||
+Input keeps leading and trailing blank lines
+================================================================================|||
+
+===
+Blank lines
+===
+
+
+  indented
+
+
+---
+(x)
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (divider)
+    (output)))
