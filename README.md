@@ -16,25 +16,6 @@ in certain aspects in order to provide better highlighting and query behavior ra
 
 - [Command: test](https://tree-sitter.github.io/tree-sitter/creating-parsers#command-test)
 
-## Usage
-
-This can be used as a standalone plugin in Neovim, without nvim-treesitter.<br>
-Here's how you can install it using [lazy.nvim](https://github.com/folke/lazy.nvim):
-
-```lua
-{
-    "tree-sitter-grammars/tree-sitter-test",
-    build = "mkdir parser && tree-sitter build -o parser/test.so",
-    ft = "test",
-    init = function()
-        -- toggle full-width rules for test separators
-        vim.g.tstest_fullwidth_rules = false
-        -- set the highlight group of the rules
-        vim.g.tstest_rule_hlgroup = "FoldColumn"
-    end
-}
-```
-
 [ci]: https://img.shields.io/github/actions/workflow/status/tree-sitter-grammars/tree-sitter-test/ci.yml?logo=github&label=CI
 [discord]: https://img.shields.io/discord/1063097320771698699?logo=discord&label=discord
 [matrix]: https://img.shields.io/matrix/tree-sitter-chat%3Amatrix.org?logo=matrix&label=matrix
