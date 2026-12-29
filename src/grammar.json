@@ -3,88 +3,72 @@
   "name": "test",
   "rules": {
     "file": {
-      "type": "REPEAT",
-      "content": {
-        "type": "CHOICE",
-        "members": [
-          {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "preamble"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "REPEAT",
+          "content": {
             "type": "SYMBOL",
             "name": "test"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_eol"
           }
-        ]
+        }
+      ]
+    },
+    "preamble": {
+      "type": "REPEAT1",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_preamble_line"
       }
     },
     "test": {
-      "type": "PREC_RIGHT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "SYMBOL",
-            "name": "header"
-          },
-          {
-            "type": "ALIAS",
-            "content": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "header"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
               "type": "SYMBOL",
-              "name": "_body"
+              "name": "input"
             },
-            "named": true,
-            "value": "input"
-          },
-          {
-            "type": "ALIAS",
-            "content": {
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "divider"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
               "type": "SYMBOL",
-              "name": "_dashes"
+              "name": "output"
             },
-            "named": true,
-            "value": "separator"
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_body"
-                },
-                "named": true,
-                "value": "output"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "_line": {
-      "type": "PATTERN",
-      "value": "[^\\r\\n]+"
-    },
-    "_body": {
-      "type": "REPEAT1",
-      "content": {
-        "type": "CHOICE",
-        "members": [
-          {
-            "type": "SYMBOL",
-            "name": "_line"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_eol"
-          }
-        ]
-      }
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
     },
     "header": {
       "type": "SEQ",
@@ -93,234 +77,169 @@
           "type": "ALIAS",
           "content": {
             "type": "SYMBOL",
-            "name": "_equals_begin"
+            "name": "_header_open"
           },
           "named": true,
-          "value": "separator"
+          "value": "header_delimiter"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "name"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "attribute"
+              }
+            ]
+          }
         },
         {
           "type": "ALIAS",
           "content": {
             "type": "SYMBOL",
-            "name": "_line"
+            "name": "_header_close"
           },
           "named": true,
-          "value": "name"
-        },
-        {
+          "value": "header_delimiter"
+        }
+      ]
+    },
+    "name": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "REPEAT1",
+        "content": {
           "type": "SYMBOL",
-          "name": "_eol"
+          "name": "_name_line"
+        }
+      }
+    },
+    "attribute": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "attribute_name"
+          }
         },
         {
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "attributes"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "IMMEDIATE_TOKEN",
+                  "content": {
+                    "type": "STRING",
+                    "value": "("
+                  }
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "parameter",
+                      "content": {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "PATTERN",
+                          "value": "[^\\s)]([^\\r\\n]*[^\\s)])?"
+                        },
+                        "named": true,
+                        "value": "parameter"
+                      }
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "STRING",
+                    "value": ")"
+                  }
+                }
+              ]
             },
             {
               "type": "BLANK"
             }
           ]
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_equals_end"
-          },
-          "named": true,
-          "value": "separator"
         }
       ]
     },
-    "attributes": {
+    "input": {
       "type": "REPEAT1",
       "content": {
-        "type": "CHOICE",
-        "members": [
-          {
-            "type": "SYMBOL",
-            "name": "attribute"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_eol"
-          }
-        ]
+        "type": "SYMBOL",
+        "name": "_input_line"
       }
     },
-    "attribute": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "cst",
-          "content": {
-            "type": "STRING",
-            "value": ":cst"
-          }
-        },
-        {
-          "type": "STRING",
-          "value": ":error"
-        },
-        {
-          "type": "STRING",
-          "value": ":fail-fast"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_language"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_platform"
-        },
-        {
-          "type": "STRING",
-          "value": ":skip"
-        }
-      ]
-    },
-    "_language": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": ":language"
-        },
-        {
-          "type": "STRING",
-          "value": "("
-        },
-        {
-          "type": "FIELD",
-          "name": "language",
-          "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_lang"
-            },
-            "named": true,
-            "value": "parameter"
-          }
-        },
-        {
-          "type": "STRING",
-          "value": ")"
-        }
-      ]
-    },
-    "_platform": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": ":platform"
-        },
-        {
-          "type": "STRING",
-          "value": "("
-        },
-        {
-          "type": "FIELD",
-          "name": "platform",
-          "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_os"
-            },
-            "named": true,
-            "value": "parameter"
-          }
-        },
-        {
-          "type": "STRING",
-          "value": ")"
-        }
-      ]
-    },
-    "_lang": {
-      "type": "TOKEN",
+    "output": {
+      "type": "REPEAT1",
       "content": {
-        "type": "REPEAT1",
-        "content": {
-          "type": "PATTERN",
-          "value": "[\\w.-]"
-        }
+        "type": "SYMBOL",
+        "name": "_output_line"
       }
-    },
-    "_os": {
-      "type": "TOKEN",
-      "content": {
-        "type": "CHOICE",
-        "members": [
-          {
-            "type": "STRING",
-            "value": "linux"
-          },
-          {
-            "type": "STRING",
-            "value": "macos"
-          },
-          {
-            "type": "STRING",
-            "value": "ios"
-          },
-          {
-            "type": "STRING",
-            "value": "freebsd"
-          },
-          {
-            "type": "STRING",
-            "value": "dragonfly"
-          },
-          {
-            "type": "STRING",
-            "value": "netbsd"
-          },
-          {
-            "type": "STRING",
-            "value": "openbsd"
-          },
-          {
-            "type": "STRING",
-            "value": "solaris"
-          },
-          {
-            "type": "STRING",
-            "value": "android"
-          },
-          {
-            "type": "STRING",
-            "value": "windows"
-          }
-        ]
-      }
-    },
-    "_eol": {
-      "type": "PATTERN",
-      "value": "[\\r\\n]|\\r\\n"
     }
   },
-  "extras": [],
+  "extras": [
+    {
+      "type": "PATTERN",
+      "value": "\\s"
+    }
+  ],
   "conflicts": [],
   "precedences": [],
   "externals": [
     {
       "type": "SYMBOL",
-      "name": "_equals_begin"
+      "name": "_header_open"
     },
     {
       "type": "SYMBOL",
-      "name": "_equals_end"
+      "name": "_header_close"
     },
     {
       "type": "SYMBOL",
-      "name": "_dashes"
+      "name": "_name_line"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "attribute_name"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_preamble_line"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_input_line"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "divider"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_output_line"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_error_sentinel"
     }
   ],
   "inline": [],

@@ -1,0 +1,345 @@
+================================================================================|||
+Attributes
+================================================================================|||
+
+==========
+Attributes
+:skip
+:error
+:fail-fast
+:language(typescript)
+:language(tsx)
+:platform(linux)
+==========
+x
+----------
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (attribute
+        (attribute_name))
+      (attribute
+        (attribute_name))
+      (attribute
+        (attribute_name))
+      (attribute
+        (attribute_name)
+        (parameter))
+      (attribute
+        (attribute_name)
+        (parameter))
+      (attribute
+        (attribute_name)
+        (parameter))
+      (header_delimiter))
+    (input)
+    (divider)))
+
+================================================================================|||
+A CST output is ordinary output
+================================================================================|||
+
+===
+CST output
+:cst
+===
+answer = 42
+---
+
+0:0  - 0:11   document
+0:0  - 0:11     assignment
+0:0  - 0:6        name: identifier `answer`
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (attribute
+        (attribute_name))
+      (header_delimiter))
+    (input)
+    (divider)
+    (output)))
+
+================================================================================|||
+Blank lines between the name and the attributes
+================================================================================|||
+
+===
+Name
+
+:platform(linux)
+
+:platform(macos)
+
+===
+x
+---
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (attribute
+        (attribute_name)
+        (parameter))
+      (attribute
+        (attribute_name)
+        (parameter))
+      (header_delimiter))
+    (input)
+    (divider)))
+
+================================================================================|||
+A blank line not followed by an attribute ends the header
+================================================================================|||
+
+===
+Real test
+===
+a
+===
+b
+
+c
+---
+(a)
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (divider)
+    (output)))
+
+================================================================================|||
+A blank line before the attributes must be followed by one
+================================================================================|||
+
+===
+Name
+
+:skp
+===
+x
+---
+
+===
+Not a header
+
+: a note
+===
+y
+---
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (attribute
+        (attribute_name))
+      (header_delimiter))
+    (input)
+    (divider)))
+
+================================================================================|||
+Unknown attributes, and lines that are part of the name
+================================================================================|||
+
+===
+Name
+:skp
+:skip:
+::
+: a note
+:skip this
+:language (x)
+  :skip
+===
+x
+---
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (attribute
+        (attribute_name))
+      (attribute
+        (attribute_name))
+      (attribute
+        (attribute_name))
+      (name)
+      (header_delimiter))
+    (input)
+    (divider)))
+
+================================================================================|||
+Name lines after attributes
+================================================================================|||
+
+===
+Name
+:skip
+more
+:error
+===
+x
+---
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (attribute
+        (attribute_name))
+      (name)
+      (attribute
+        (attribute_name))
+      (header_delimiter))
+    (input)
+    (divider)))
+
+================================================================================|||
+Any attribute may have a parameter, which may be empty
+================================================================================|||
+
+===
+Name
+:skip(x)
+:cst()
+:language
+:language()
+:language(  )
+:skp(a)
+===
+x
+---
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (attribute
+        (attribute_name)
+        (parameter))
+      (attribute
+        (attribute_name))
+      (attribute
+        (attribute_name))
+      (attribute
+        (attribute_name))
+      (attribute
+        (attribute_name))
+      (attribute
+        (attribute_name)
+        (parameter))
+      (header_delimiter))
+    (input)
+    (divider)))
+
+================================================================================|||
+A '(' need not be closed
+================================================================================|||
+
+===
+Name
+:language(xml
+:skip
+===
+x
+---
+
+===
+Next
+===
+y
+---
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (attribute
+        (attribute_name)
+        (parameter))
+      (attribute
+        (attribute_name))
+      (header_delimiter))
+    (input)
+    (divider))
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (header_delimiter))
+    (input)
+    (divider)))
+
+================================================================================|||
+Parameters can contain parentheses and whitespace
+================================================================================|||
+
+===
+Name
+:language( a)b )  
+:platform(linux)
+:language(a) )
+:platform( a ) b )
+===
+x
+---
+
+--------------------------------------------------------------------------------|||
+
+(file
+  (test
+    (header
+      (header_delimiter)
+      (name)
+      (attribute
+        (attribute_name)
+        (parameter))
+      (attribute
+        (attribute_name)
+        (parameter))
+      (attribute
+        (attribute_name)
+        (parameter))
+      (attribute
+        (attribute_name)
+        (parameter))
+      (header_delimiter))
+    (input)
+    (divider)))

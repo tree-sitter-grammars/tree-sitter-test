@@ -3,27 +3,17 @@
     "type": "attribute",
     "named": true,
     "fields": {
-      "cst": {
+      "name": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
           {
-            "type": ":cst",
-            "named": false
-          }
-        ]
-      },
-      "language": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "parameter",
+            "type": "attribute_name",
             "named": true
           }
         ]
       },
-      "platform": {
+      "parameter": {
         "multiple": false,
         "required": false,
         "types": [
@@ -36,21 +26,6 @@
     }
   },
   {
-    "type": "attributes",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "attribute",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "file",
     "named": true,
     "root": true,
@@ -59,6 +34,10 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "preamble",
+          "named": true
+        },
         {
           "type": "test",
           "named": true
@@ -75,15 +54,15 @@
       "required": true,
       "types": [
         {
-          "type": "attributes",
+          "type": "attribute",
+          "named": true
+        },
+        {
+          "type": "header_delimiter",
           "named": true
         },
         {
           "type": "name",
-          "named": true
-        },
-        {
-          "type": "separator",
           "named": true
         }
       ]
@@ -95,7 +74,17 @@
     "fields": {}
   },
   {
+    "type": "name",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "output",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "preamble",
     "named": true,
     "fields": {}
   },
@@ -108,6 +97,10 @@
       "required": true,
       "types": [
         {
+          "type": "divider",
+          "named": true
+        },
+        {
           "type": "header",
           "named": true
         },
@@ -117,10 +110,6 @@
         },
         {
           "type": "output",
-          "named": true
-        },
-        {
-          "type": "separator",
           "named": true
         }
       ]
@@ -135,39 +124,19 @@
     "named": false
   },
   {
-    "type": ":cst",
-    "named": false
+    "type": "attribute_name",
+    "named": true
   },
   {
-    "type": ":error",
-    "named": false
+    "type": "divider",
+    "named": true
   },
   {
-    "type": ":fail-fast",
-    "named": false
-  },
-  {
-    "type": ":language",
-    "named": false
-  },
-  {
-    "type": ":platform",
-    "named": false
-  },
-  {
-    "type": ":skip",
-    "named": false
-  },
-  {
-    "type": "name",
+    "type": "header_delimiter",
     "named": true
   },
   {
     "type": "parameter",
-    "named": true
-  },
-  {
-    "type": "separator",
     "named": true
   }
 ]

@@ -1,29 +1,25 @@
+(header_delimiter) @punctuation.special
+
+(divider) @punctuation.delimiter
+
 (name) @markup.heading
 
-[
-  ":cst"
-  ":error"
-  ":fail-fast"
-  ":language"
-  ":platform"
-  ":skip"
-] @attribute
+(attribute_name) @attribute
+
+((attribute
+  name: (attribute_name) @_name
+  parameter: (parameter) @module)
+  (#eq? @_name ":language"))
+
+((attribute
+  name: (attribute_name) @_name
+  parameter: (parameter) @constant.builtin)
+  (#eq? @_name ":platform"))
 
 (attribute
-  language: (parameter) @string)
+  [
+    "("
+    ")"
+  ] @punctuation.bracket)
 
-(attribute
-  platform: (parameter) @constant.builtin)
-
-((test
-  (separator) @punctuation.delimiter)
-  (#set! conceal ""))
-
-((header
-  (separator) @punctuation.delimiter)
-  (#set! conceal ""))
-
-[
-  "("
-  ")"
-] @punctuation.bracket
+(preamble) @comment @spell
