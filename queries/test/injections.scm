@@ -12,4 +12,4 @@
 
 ((output) @injection.content
   (#not-match? @injection.content "^[0-9]")
-  (#set! injection.language "query"))
+  (#set! injection.language "tssexp"))
